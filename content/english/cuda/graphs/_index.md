@@ -1,6 +1,7 @@
 ---
 title: "CUDA Graphs"
 weight: 17
+bookCollapseSection: true
 status: placeholder
 ---
 

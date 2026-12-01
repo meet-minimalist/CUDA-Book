@@ -1,6 +1,7 @@
 ---
 title: "The Bottleneck Clinic"
 weight: 24
+bookCollapseSection: true
 status: placeholder
 ---
 

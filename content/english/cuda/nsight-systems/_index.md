@@ -1,6 +1,7 @@
 ---
 title: "Nsight Systems"
 weight: 21
+bookCollapseSection: true
 status: placeholder
 ---
 

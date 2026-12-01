@@ -1,6 +1,7 @@
 ---
 title: "The Execution Model, In Depth"
 weight: 4
+bookCollapseSection: true
 status: placeholder
 ---
 

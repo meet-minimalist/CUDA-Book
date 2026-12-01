@@ -1,6 +1,7 @@
 ---
 title: "Runtime Knobs and GPU Sharing"
 weight: 19
+bookCollapseSection: true
 status: placeholder
 ---
 

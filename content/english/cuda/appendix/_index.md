@@ -1,6 +1,7 @@
 ---
 title: "Appendices"
 weight: 48
+bookCollapseSection: true
 status: placeholder
 ---
 

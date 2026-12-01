@@ -1,6 +1,7 @@
 ---
 title: "Asynchronous Pipelines and Warp Specialization"
 weight: 29
+bookCollapseSection: true
 status: placeholder
 ---
 

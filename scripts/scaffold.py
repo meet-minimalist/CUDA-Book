@@ -121,6 +121,7 @@ def chapter_index(ch: Chapter, weight: int) -> str:
         "---",
         f"title: {yaml_str(ch.title)}",
         f"weight: {weight}",
+        "bookCollapseSection: true",
         "status: placeholder",
         "---",
         "",

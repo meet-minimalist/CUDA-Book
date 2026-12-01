@@ -1,6 +1,7 @@
 ---
 title: "Case Study: FlashAttention 1 to 4"
 weight: 30
+bookCollapseSection: true
 status: placeholder
 ---
 

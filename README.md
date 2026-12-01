@@ -12,20 +12,32 @@ The structure follows the [Algorithmica HPC book](https://en.algorithmica.org/hp
 | `outline/*.md` | **Source of truth for the structure**: chapters, sections, subtopics (one file per part) |
 | `content/english/cuda/` | The book text. One folder per chapter (`_index.md` = chapter intro), one `.md` file per section |
 | `scripts/scaffold.py` | Creates missing chapter/section files from the outline |
-| `scripts/preview.py` | Builds a local HTML preview with a writing-progress table (no Hugo needed) |
+| `hugo.yaml`, `layouts/` | Hugo site config and small template overrides (page title, link base path, math) |
+| `themes/hugo-book/` | Vendored [Hugo Book](https://github.com/alex-shpak/hugo-book) theme v0.16.0 (MIT) |
+| `scripts/preview.py` | Optional: quick HTML preview with a writing-progress table, without Hugo |
+
+## Website
+
+The book is published with [Hugo](https://gohugo.io) to GitHub Pages:
+https://meet-minimalist.github.io/CUDA-Book/
+
+Each push to `main` runs `.github/workflows/pages.yml`, which builds the site and deploys it.
+One-time setup on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## Workflow
 
 1. Pick a section file, for example `content/english/cuda/porting/parity-harness.md`.
 2. Delete the `PLACEHOLDER` comment and the `status: placeholder` line, then write under the subtopic headings.
-3. Build and open the preview:
+3. Run the site locally (needs Hugo extended 0.158 or newer, e.g. `winget install Hugo.Hugo.Extended`):
 
    ```
-   python scripts/preview.py
-   python -m http.server 8765 --directory preview
+   hugo server
    ```
 
-   Then open http://localhost:8765. The front page shows how many sections in each chapter have text.
+   Then open http://localhost:1313/CUDA-Book/. The page reloads when you save a file.
+   Links to missing pages are printed as `WARN` lines.
+4. For a writing-progress table (sections started per chapter), run `python scripts/preview.py`
+   and open `preview/index.html`.
 
 ## Changing the structure
 

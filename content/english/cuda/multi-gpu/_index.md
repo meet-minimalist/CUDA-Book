@@ -1,6 +1,7 @@
 ---
 title: "Programming Multiple GPUs"
 weight: 37
+bookCollapseSection: true
 status: placeholder
 ---
 

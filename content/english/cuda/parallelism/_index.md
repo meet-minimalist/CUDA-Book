@@ -1,6 +1,7 @@
 ---
 title: "Parallelism and Overlap"
 weight: 38
+bookCollapseSection: true
 status: placeholder
 ---
 

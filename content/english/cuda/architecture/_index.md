@@ -1,6 +1,7 @@
 ---
 title: "GPU Architecture for Kernel Engineers"
 weight: 2
+bookCollapseSection: true
 status: placeholder
 ---
 

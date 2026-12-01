@@ -1,6 +1,7 @@
 ---
 title: "Worked Port: A Serial Program to a Fast CUDA Program"
 weight: 15
+bookCollapseSection: true
 status: placeholder
 ---
 

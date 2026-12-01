@@ -1,6 +1,7 @@
 ---
 title: "Tensor Cores Across Generations"
 weight: 25
+bookCollapseSection: true
 status: placeholder
 ---
 

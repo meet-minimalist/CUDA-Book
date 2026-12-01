@@ -1,6 +1,7 @@
 ---
 title: "Parallel Patterns"
 weight: 11
+bookCollapseSection: true
 status: placeholder
 ---
 

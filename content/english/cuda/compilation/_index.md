@@ -1,6 +1,7 @@
 ---
 title: "The Compilation Stack"
 weight: 5
+bookCollapseSection: true
 status: placeholder
 ---
 

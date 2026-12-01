@@ -1,6 +1,7 @@
 ---
 title: "Blackwell Instructions: When to Use and When Not"
 weight: 28
+bookCollapseSection: true
 status: placeholder
 ---
 

@@ -1,0 +1,47 @@
+baseURL: https://meet-minimalist.github.io/CUDA-Book/
+title: CUDA for Performance Engineers
+theme: hugo-book
+contentDir: content/english
+locale: en
+
+disablePathToLower: true
+enableGitInfo: true
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true # keep HTML comments (TODO notes) and raw HTML
+    extensions:
+      passthrough: # $...$ and $$...$$ are rendered to KaTeX at build time
+        enable: true
+        delimiters:
+          inline:
+            - ['$', '$']
+          block:
+            - ['$$', '$$']
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
+  highlight:
+    style: github-dark
+
+params:
+  BookTheme: auto
+  BookSection: cuda
+  BookToC: true
+  BookBreadcrumbs: true
+  BookSearch: true
+  BookComments: false
+  BookRepo: https://github.com/meet-minimalist/CUDA-Book
+  BookEditLink: "{{ .Site.Params.BookRepo }}/edit/main/{{ .Path }}"
+  BookLastChangeLink: "{{ .Site.Params.BookRepo }}/commit/{{ .GitInfo.Hash }}"
+  BookDateFormat: "January 2, 2006"
+
+menu:
+  after:
+    - name: GitHub
+      url: https://github.com/meet-minimalist/CUDA-Book
+      weight: 10
+    - name: Meet's Blog
+      url: https://meet-minimalist.github.io/
+      weight: 20

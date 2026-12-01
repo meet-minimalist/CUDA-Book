@@ -1,6 +1,7 @@
 ---
 title: "A Porting Method: Parity First, Then Speed"
 weight: 14
+bookCollapseSection: true
 status: placeholder
 ---
 

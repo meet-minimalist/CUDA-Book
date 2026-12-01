@@ -1,6 +1,7 @@
 ---
 title: "Determinism and Numerics in Production"
 weight: 46
+bookCollapseSection: true
 status: placeholder
 ---
 

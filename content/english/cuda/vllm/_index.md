@@ -1,6 +1,7 @@
 ---
 title: "vLLM for Kernel Engineers"
 weight: 40
+bookCollapseSection: true
 status: placeholder
 ---
 

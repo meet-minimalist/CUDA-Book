@@ -1,6 +1,7 @@
 ---
 title: "SGLang for Kernel Engineers"
 weight: 41
+bookCollapseSection: true
 status: placeholder
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: "CUTLASS and CuTe"
 weight: 33
+bookCollapseSection: true
 status: placeholder
 ---
 

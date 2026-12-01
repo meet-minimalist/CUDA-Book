@@ -1,6 +1,7 @@
 ---
 title: "Memory Access Patterns"
 weight: 7
+bookCollapseSection: true
 status: placeholder
 ---
 

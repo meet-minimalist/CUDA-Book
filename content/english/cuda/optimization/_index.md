@@ -1,6 +1,7 @@
 ---
 title: "Kernel Optimization Playbook: Utilization and Data Movement"
 weight: 12
+bookCollapseSection: true
 status: placeholder
 ---
 

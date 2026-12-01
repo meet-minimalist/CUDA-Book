@@ -1,6 +1,7 @@
 ---
 title: "Benchmarking Methodology"
 weight: 20
+bookCollapseSection: true
 status: placeholder
 ---
 

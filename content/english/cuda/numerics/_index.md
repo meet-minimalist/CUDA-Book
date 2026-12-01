@@ -1,6 +1,7 @@
 ---
 title: "Number Formats and Quantization"
 weight: 27
+bookCollapseSection: true
 status: placeholder
 ---
 

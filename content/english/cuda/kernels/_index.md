@@ -1,6 +1,7 @@
 ---
 title: "Other Kernel Case Studies"
 weight: 31
+bookCollapseSection: true
 status: placeholder
 ---
 

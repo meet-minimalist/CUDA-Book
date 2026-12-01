@@ -1,6 +1,7 @@
 ---
 title: "Choosing a Tool"
 weight: 35
+bookCollapseSection: true
 status: placeholder
 ---
 

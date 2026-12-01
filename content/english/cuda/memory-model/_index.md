@@ -1,6 +1,7 @@
 ---
 title: "The CUDA Memory Model"
 weight: 8
+bookCollapseSection: true
 status: placeholder
 ---
 

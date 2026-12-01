@@ -1,6 +1,7 @@
 ---
 title: "Hugging Face Kernels Hub"
 weight: 44
+bookCollapseSection: true
 status: placeholder
 ---
 

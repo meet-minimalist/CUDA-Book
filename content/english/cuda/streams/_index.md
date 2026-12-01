@@ -1,6 +1,7 @@
 ---
 title: "Streams and Events"
 weight: 16
+bookCollapseSection: true
 status: placeholder
 ---
 

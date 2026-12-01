@@ -1,6 +1,7 @@
 ---
 title: "Anatomy of an LLM Inference Step"
 weight: 39
+bookCollapseSection: true
 status: placeholder
 ---
 

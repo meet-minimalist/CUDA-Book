@@ -1,6 +1,7 @@
 ---
 title: "Compute Throughput"
 weight: 10
+bookCollapseSection: true
 status: placeholder
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: "Fifteen Years of GPU Architecture"
 weight: 1
+bookCollapseSection: true
 status: placeholder
 ---
 

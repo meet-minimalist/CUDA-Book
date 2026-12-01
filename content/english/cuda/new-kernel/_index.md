@@ -1,6 +1,7 @@
 ---
 title: "Adding a New Kernel End-to-End"
 weight: 42
+bookCollapseSection: true
 status: placeholder
 ---
 

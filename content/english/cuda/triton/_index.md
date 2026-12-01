@@ -1,6 +1,7 @@
 ---
 title: "Triton"
 weight: 32
+bookCollapseSection: true
 status: placeholder
 ---
 

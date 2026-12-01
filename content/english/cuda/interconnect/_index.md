@@ -1,6 +1,7 @@
 ---
 title: "Topology and Interconnect"
 weight: 36
+bookCollapseSection: true
 status: placeholder
 ---
 

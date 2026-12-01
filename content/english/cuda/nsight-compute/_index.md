@@ -1,6 +1,7 @@
 ---
 title: "Nsight Compute"
 weight: 22
+bookCollapseSection: true
 status: placeholder
 ---
 

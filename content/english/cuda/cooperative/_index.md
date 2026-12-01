@@ -1,6 +1,7 @@
 ---
 title: "Warp-Level and Cooperative Programming"
 weight: 9
+bookCollapseSection: true
 status: placeholder
 ---
 

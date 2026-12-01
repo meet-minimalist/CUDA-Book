@@ -1,6 +1,7 @@
 ---
 title: "Case Study: GEMM From Scratch to Speed of Light"
 weight: 13
+bookCollapseSection: true
 status: placeholder
 ---
 

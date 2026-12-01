@@ -1,6 +1,7 @@
 ---
 title: "The GPU Memory Hierarchy"
 weight: 3
+bookCollapseSection: true
 status: placeholder
 ---
 

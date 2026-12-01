@@ -1,6 +1,7 @@
 ---
 title: "Portability and What Comes Next"
 weight: 47
+bookCollapseSection: true
 status: placeholder
 ---
 

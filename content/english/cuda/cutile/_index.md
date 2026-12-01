@@ -1,6 +1,7 @@
 ---
 title: "cuTile and the CUDA Tile IR"
 weight: 34
+bookCollapseSection: true
 status: placeholder
 ---
 

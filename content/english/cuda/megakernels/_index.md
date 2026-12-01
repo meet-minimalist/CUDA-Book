@@ -1,6 +1,7 @@
 ---
 title: "Megakernels"
 weight: 45
+bookCollapseSection: true
 status: placeholder
 ---
 

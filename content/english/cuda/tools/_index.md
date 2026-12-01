@@ -1,6 +1,7 @@
 ---
 title: "Other Tools"
 weight: 23
+bookCollapseSection: true
 status: placeholder
 ---
 

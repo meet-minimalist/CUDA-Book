@@ -1,6 +1,7 @@
 ---
 title: "Bringing Up a New Model"
 weight: 43
+bookCollapseSection: true
 status: placeholder
 ---
 

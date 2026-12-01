@@ -1,6 +1,7 @@
 ---
 title: "Compiler Options and Code-Generation Control"
 weight: 6
+bookCollapseSection: true
 status: placeholder
 ---
 

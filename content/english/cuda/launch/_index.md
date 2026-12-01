@@ -1,6 +1,7 @@
 ---
 title: "Launch Overhead, Dependent Launch and Persistent Kernels"
 weight: 18
+bookCollapseSection: true
 status: placeholder
 ---
 

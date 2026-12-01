@@ -1,6 +1,7 @@
 ---
 title: "Feeding Tensor Cores: TMA, Barriers, Clusters"
 weight: 26
+bookCollapseSection: true
 status: placeholder
 ---
 
