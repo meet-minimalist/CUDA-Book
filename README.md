@@ -60,8 +60,17 @@ Outline format:
 
 ## Writing conventions
 
-- Each section makes one point: claim → hardware reason → minimal code → measurement (state GPU, clocks, CUDA version) → what the profiler shows → exercise.
-- Callouts: **Tip:** (hidden tricks), **Arch note:** (Hopper / Blackwell / consumer differences), **Trap:** (common wrong beliefs).
-- Links between sections are root-relative, as in Algorithmica: `[occupancy](/cuda/execution/occupancy/)`.
-- Math uses `$...$`.
+See **[STYLE_GUIDE.md](STYLE_GUIDE.md)**: the voice, the chapter and section shape, and the markup for
+numbered code listings, figures, practice problems with hidden solutions, and callouts.
+
+In short:
+
+- Textbook prose from first principles: the problem → a toy example with small numbers → the formula →
+  naive code and its cost → better code walked through by line number, with one thread traced →
+  measurement → profiler evidence → a practice problem with a worked solution.
+- Every chapter ends with a **Summary** section (recap, bridge to the next chapter, references).
+  The scaffold script adds it automatically.
+- Links between sections are root-relative: `[occupancy](/cuda/execution/occupancy/)`.
+- Math uses `$...$` and `$$...$$`.
 - Items marked **[verify]** change fast. Check them against current docs before you write that section.
+- `scripts/preview.py` does not understand the shortcodes. Use `hugo server` to see them.

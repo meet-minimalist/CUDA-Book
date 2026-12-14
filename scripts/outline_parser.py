@@ -88,7 +88,7 @@ def parse_outline(outline_dir: Path) -> Book:
             else:
                 raise ValueError(f"{src}: cannot parse line: {raw!r}")
 
-    # numbering and duplicate checks
+    # numbering, automatic summary sections and duplicate checks
     seen: set[str] = set()
     num = 0
     for ch in book.chapters:
@@ -98,6 +98,13 @@ def parse_outline(outline_dir: Path) -> Book:
         if ch.slug != "appendix":
             num += 1
             ch.number = num
+            # STYLE_GUIDE.md: every chapter ends with a summary and its references
+            if not any(s.slug == "summary" for s in ch.sections):
+                ch.sections.append(Section("summary", "Summary", [
+                    "Recap of the chapter",
+                    "Bridge to the next chapter",
+                    "References",
+                ]))
         secs: set[str] = set()
         for s in ch.sections:
             if s.slug in secs:

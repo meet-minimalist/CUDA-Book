@@ -1,0 +1,16 @@
+{{- /*
+  Numbered practice problem with a hidden solution (style guide: "Practice problems").
+  {{% problem title="Arithmetic intensity of a 3x3 convolution" %}}
+  Setup text ...
+  1. Question one ...
+  {{% solution %}} Worked solution ... {{% /solution %}}
+  {{% /problem %}}
+  Use the {{% %}} form so the Markdown inside is rendered.
+*/ -}}
+{{- $num := partial "book/number" (dict "page" .Page "kind" "problem") -}}
+<section class="book-problem" id="problem-{{ $num }}">
+  <header>Practice Problem {{ $num }}{{ with .Get "title" }}: {{ . | $.Page.RenderString }}{{ end }}</header>
+  <div class="book-problem-body">
+{{ .Inner }}
+  </div>
+</section>

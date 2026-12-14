@@ -1,0 +1,22 @@
+{{- /*
+  Returns the next number for a numbered element on this page, e.g. "12.3.1".
+  Format: <chapter>.<section>.<counter>; chapter is the chapter's weight
+  (appendix chapters use "A"), section is the page's weight.
+  Call: partial "book/number" (dict "page" .Page "kind" "listing")
+*/ -}}
+{{- $p := .page -}}
+{{- $key := printf "bookCounter-%s" .kind -}}
+{{- $p.Store.Add $key 1 -}}
+{{- $n := $p.Store.Get $key -}}
+{{- $chapter := "" -}}
+{{- $section := "" -}}
+{{- if $p.IsSection -}}
+  {{- $chapter = cond (eq $p.File.ContentBaseName "appendix") "A" (string $p.Weight) -}}
+  {{- $section = "0" -}}
+{{- else -}}
+  {{- with $p.Parent -}}
+    {{- $chapter = cond (eq .File.ContentBaseName "appendix") "A" (string .Weight) -}}
+  {{- end -}}
+  {{- $section = string $p.Weight -}}
+{{- end -}}
+{{- return printf "%s.%s.%d" $chapter $section $n -}}

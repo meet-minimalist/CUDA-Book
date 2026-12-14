@@ -1,0 +1,11 @@
+{{- /*
+  Numbered figure (style guide: "Figures").
+  {{< fig src="img/roofline/roofline.svg" caption="Roofline of an H100" width="70%" >}}
+  src is relative to static/ (put images in static/img/<chapter>/).
+*/ -}}
+{{- $num := partial "book/number" (dict "page" .Page "kind" "figure") -}}
+<figure class="book-figure" id="figure-{{ $num }}">
+  <img src="{{ .Get "src" | relURL }}" alt="{{ .Get "alt" | default (.Get "caption") | plainify }}"
+       {{- with .Get "width" }} style="width:{{ . }}"{{ end }} loading="lazy">
+  <figcaption><strong>Figure {{ $num }}:</strong> {{ .Get "caption" | .Page.RenderString }}</figcaption>
+</figure>

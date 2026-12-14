@@ -3,8 +3,11 @@
 Safe to run again at any time:
   * section files and chapter _index.md files that already exist are NEVER overwritten
     (your writing is kept);
-  * only the text between the TOC markers in the book _index.md and in each chapter
-    _index.md is refreshed, so new sections from the outline appear in the lists.
+  * the text between the TOC markers in the book _index.md and in each chapter
+    _index.md is refreshed, so new sections from the outline appear in the lists;
+  * in files that still have "status: placeholder", the placeholder guide comment is
+    updated to the current template. Files you have started are not touched.
+  * every numbered chapter gets a last "Summary" section automatically.
 
 Usage:  python scripts/scaffold.py [--book-dir content/english/cuda]
 """
@@ -24,15 +27,39 @@ TOC_END = "<!-- TOC:END -->"
 
 SECTION_GUIDE = """<!--
 PLACEHOLDER. Delete this comment block and the "status: placeholder" line when you start.
-Section shape (Algorithmica style):
-  1. Claim: the one point this section makes.
-  2. Hardware reason: why it is true on the GPU.
-  3. Minimal code: the smallest kernel that shows it (code/ folder).
-  4. Measurement: table or plot; state GPU, clocks, CUDA version.
-  5. What the profiler shows: the Nsight metric that proves it.
-  6. Exercise (optional).
-Callouts: **Tip:** hidden trick, **Arch note:** Hopper/Blackwell/consumer difference, **Trap:** common wrong belief.
+Section shape (see STYLE_GUIDE.md):
+  1. The problem: what limits performance or what goes wrong.
+  2. First principles with a toy example (small round numbers), then the general rule.
+  3. The formula as display math, derived step by step; define every symbol.
+  4. Naive code in a numbered listing (listing shortcode).
+  5. Count the cost: bytes moved and operations done by the naive code.
+  6. Better code, walked through by line number; trace one concrete thread.
+  7. A figure where a picture is clearer (fig shortcode, images in static/img/<chapter>/).
+  8. Measure it: GPU, clocks, CUDA version, sizes.
+  9. What the profiler shows: the Nsight metric, before and after.
+ 10. Practice problem with a worked solution (problem and solution shortcodes).
+Callouts: TIP (hidden trick), NOTE (Arch note), WARNING (Trap) alerts.
+Markup examples for all of these: STYLE_GUIDE.md, section 4.
 -->"""
+
+SUMMARY_GUIDE = """<!--
+PLACEHOLDER. Delete this comment block and the "status: placeholder" line when you start.
+Summary (see STYLE_GUIDE.md):
+  - One paragraph per main idea of the chapter, in the order the chapter taught them.
+  - A last paragraph that leads into the next chapter.
+  - "## References": author-year list of every source cited in this chapter.
+-->"""
+
+CHAPTER_GUIDE = """<!--
+PLACEHOLDER. Delete this comment block and the "status: placeholder" line when you start.
+Chapter introduction (see STYLE_GUIDE.md):
+  - One or two sentences that link back to the previous chapter.
+  - The two or three questions this chapter answers.
+  - A short roadmap: "We begin with ..., then ..., and finally ...".
+Plan: {summary}
+-->"""
+
+GUIDE_RE = re.compile(r"<!--\s*(?:PLACEHOLDER\.|TODO: chapter introduction\.).*?-->", re.S)
 
 
 def chapter_label(ch: Chapter) -> str:
@@ -99,6 +126,14 @@ def update_toc_file(path: Path, initial: str, toc: str, stats: dict) -> None:
         stats["kept"] += 1
 
 
+def section_guide(s: Section) -> str:
+    return SUMMARY_GUIDE if s.slug == "summary" else SECTION_GUIDE
+
+
+def chapter_guide(ch: Chapter) -> str:
+    return CHAPTER_GUIDE.format(summary=ch.summary or "-")
+
+
 def section_body(ch: Chapter, s: Section, weight: int) -> str:
     out = [
         "---",
@@ -107,7 +142,7 @@ def section_body(ch: Chapter, s: Section, weight: int) -> str:
         "status: placeholder",
         "---",
         "",
-        SECTION_GUIDE,
+        section_guide(s),
         "",
     ]
     for t in s.subtopics:
@@ -116,7 +151,6 @@ def section_body(ch: Chapter, s: Section, weight: int) -> str:
 
 
 def chapter_index(ch: Chapter, weight: int) -> str:
-    summary = ch.summary or "Chapter introduction."
     return "\n".join([
         "---",
         f"title: {yaml_str(ch.title)}",
@@ -125,9 +159,26 @@ def chapter_index(ch: Chapter, weight: int) -> str:
         "status: placeholder",
         "---",
         "",
-        f"<!-- TODO: chapter introduction. Plan: {summary} -->",
+        chapter_guide(ch),
         "",
     ])
+
+
+def refresh_guide(path: Path, guide: str, stats: dict) -> None:
+    """Replace the guide comment in a file that is still a placeholder.
+
+    Only files whose front matter still has 'status: placeholder' are touched,
+    so pages you have started writing are never changed.
+    """
+    if not path.exists():
+        return
+    text = path.read_text(encoding="utf-8")
+    if not re.search(r"^status: placeholder\s*$", text, re.M):
+        return
+    new = GUIDE_RE.sub(lambda _: guide, text, count=1)
+    if new != text:
+        path.write_text(new, encoding="utf-8", newline="\n")
+        stats["guide_refreshed"] += 1
 
 
 def book_index() -> str:
@@ -156,18 +207,22 @@ def main() -> None:
 
     book = parse_outline(Path(args.outline))
     book_dir = Path(args.book_dir)
-    stats = {"created": 0, "kept": 0, "toc_updated": 0}
+    stats = {"created": 0, "kept": 0, "toc_updated": 0, "guide_refreshed": 0}
 
     update_toc_file(book_dir / "_index.md", book_index(), book_toc(book), stats)
     for cw, ch in enumerate(book.chapters, 1):
         cdir = book_dir / ch.slug
         update_toc_file(cdir / "_index.md", chapter_index(ch, cw), chapter_toc(ch), stats)
+        refresh_guide(cdir / "_index.md", chapter_guide(ch), stats)
         for sw, s in enumerate(ch.sections, 1):
-            write_new(cdir / f"{s.slug}.md", section_body(ch, s, sw), stats)
+            path = cdir / f"{s.slug}.md"
+            write_new(path, section_body(ch, s, sw), stats)
+            refresh_guide(path, section_guide(s), stats)
 
     n_sec = sum(len(c.sections) for c in book.chapters)
     print(f"{len(book.chapters)} chapters, {n_sec} sections -> {book_dir}")
-    print(f"created {stats['created']}, kept {stats['kept']}, toc refreshed {stats['toc_updated']}")
+    print(f"created {stats['created']}, kept {stats['kept']}, toc refreshed {stats['toc_updated']}, "
+          f"placeholder guides refreshed {stats['guide_refreshed']}")
 
     # report files that exist on disk but are no longer in the outline
     known = {(c.slug, s.slug) for c in book.chapters for s in c.sections}

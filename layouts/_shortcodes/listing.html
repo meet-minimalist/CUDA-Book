@@ -1,0 +1,17 @@
+{{- /*
+  Numbered code listing with line numbers (style guide: "Code listings").
+  {{< listing title="Naive tiled GEMM" lang="cuda" >}}
+  __global__ void kernel(...) { ... }
+  {{< /listing >}}
+  Optional: hl="3-5,9" highlights lines; start=40 starts numbering at 40.
+*/ -}}
+{{- $num := partial "book/number" (dict "page" .Page "kind" "listing") -}}
+{{- $lang := .Get "lang" | default "cuda" -}}
+{{- /* Chroma has no CUDA lexer; C++ highlighting fits CUDA C++ well. */ -}}
+{{- if in (slice "cuda" "cu") $lang }}{{ $lang = "cpp" }}{{ end -}}
+{{- $opts := printf "linenos=table,lineNoStart=%v" (.Get "start" | default 1) -}}
+{{- with .Get "hl" }}{{ $opts = printf "%s,hl_lines=%s" $opts . }}{{ end -}}
+<figure class="book-listing" id="listing-{{ $num }}">
+  <figcaption><strong>Listing {{ $num }}:</strong> {{ .Get "title" | .Page.RenderString }}</figcaption>
+  {{ highlight (trim .Inner "\n") $lang $opts }}
+</figure>

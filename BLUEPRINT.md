@@ -1,7 +1,7 @@
 # CUDA for Performance Engineers — Book Blueprint
 
 **Audience:** intermediate to advanced engineers who already write CUDA or Triton. No "what is a thread" chapter.
-**Format:** the Algorithmica / HPC model (https://en.algorithmica.org/hpc/). Short sections that each make one point. Each point is measured on real hardware. Code is minimal and runnable. The same running examples come back through the book.
+**Format:** site layout from the Algorithmica / HPC book (https://en.algorithmica.org/hpc/); writing style from the *Hardware-Aware Performance Optimizations* draft chapter (*Systems for Machine Learning*): first-principles explanations, worked numeric examples, code walked through line by line, practice problems with solutions. Each claim is also measured on real hardware. See STYLE_GUIDE.md.
 **Pinned stack (state it on the front page and update it per edition):** CUDA 13.x, Hopper `sm_90a`, Blackwell datacenter `sm_100a`/`sm_103a`, Blackwell consumer `sm_120`, PyTorch 2.9+, Triton 3.5+, CUTLASS 4.x, a pinned vLLM and SGLang commit.
 
 > Items marked **[verify]** change fast (new instructions, repository paths, library APIs, flag names). Check each one against the current docs or source before you write that section.
@@ -26,7 +26,7 @@ code/                       # separate repo or folder, like sslotin/scmm-code
 bench/                      # one harness used by every chapter (see Ch. 20)
 ```
 
-Each section uses the same shape: **claim → hardware reason → minimal code → measurement (table/plot, GPU + clocks stated) → "what the profiler shows" → exercise.**
+Each section uses the same shape: **problem → toy example → formula → naive code and its cost → better code walked through line by line → measurement → profiler evidence → practice problem.** Each chapter ends with a summary and references. Details: STYLE_GUIDE.md.
 Use callout boxes for **Tip** (hidden tricks), **Arch note** (Hopper vs Blackwell vs consumer differences) and **Trap** (common wrong beliefs).
 
 ---
